@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>အလုပ်သင်သင်တန်း Guide</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        body { font-family: 'Pyidaungsu', sans-serif; background: #fff5f8; margin: 0; padding: 20px; }
+        header { text-align: center; margin-bottom: 20px; }
+        h2 { color: #d63384; }
+
+        /* ခလုတ်များ List */
+        .menu-list { display: flex; flex-direction: column; gap: 10px; }
+        .menu-card {
+            background: white; border: 1px solid #ffc2d1; border-radius: 10px;
+            padding: 20px; display: flex; align-items: center; cursor: pointer;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05); transition: 0.2s;
+        }
+        .menu-card:active { transform: scale(0.98); background: #fff0f5; }
+        .menu-card i { font-size: 24px; color: #d63384; margin-right: 15px; }
+        .menu-card span { font-weight: bold; font-size: 16px; }
+
+        /* အသေးစိတ်ကြည့်ရန် Page */
+        #detail-page {
+            display: none; position: fixed; top: 0; left: 0; 
+            width: 100%; height: 100%; background: white; 
+            z-index: 100; padding: 20px; box-sizing: border-box; overflow-y: auto;
+        }
+        .back-btn { background: #333; color: white; padding: 10px 15px; border-radius: 8px; border: none; margin-bottom: 20px; cursor: pointer; }
+        
+        .content-box { margin-top: 20px; }
+        .instruction-text { 
+            line-height: 1.8; font-size: 16px; color: #333; 
+            white-space: pre-wrap; /* စာကြောင်းအသစ်ဆင်းရင် အလုပ်လုပ်အောင် */
+            background: #fdf2f7; padding: 15px; border-radius: 10px; border-left: 5px solid #d63384;
+        }
+        .guide-image { width: 100%; border-radius: 10px; margin-top: 15px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+    </style>
+</head>
+<body>
+
+<header>
+    <h2>🌸 လူသစ်လေးများအတွက် လမ်းညွှန် 🌸</h2>
+    <p>လုပ်ငန်းခွင် ဖြေရှင်းနည်းများကို လေ့လာရန်</p >
+</header>
+
+<div class="menu-list" id="main-menu">
+    </div>
+
+<div id="detail-page">
+    <button class="back-btn" onclick="closePage()"><i class="fas fa-arrow-left"></i> နောက်သို့</button>
+    <h2 id="page-title" style="color: #d63384; border-bottom: 2px solid #eee; padding-bottom: 10px;"></h2>
+    
+    <div class="content-box">
+        <div id="page-text" class="instruction-text"></div>
+        <div id="image-area"></div>
+    </div>
+</div>
+
+<script>
+    // --- ဤနေရာတွင် စာသားများနှင့် ပုံ Link များကို စိတ်ကြိုက်ထည့်ပါ ---
+    const data = [
+        { 
+            title: "စာရင်းတွက်နည်း", 
+            icon: "fa-calculator", 
+            text: "စာရင်းတွက်တဲ့အခါ ဒါတွေကို သတိထားပါ -\n၁။ အရင်ဆုံး ဘောက်ချာတွေကို အစဉ်လိုက်စီပါ။\n၂။ Calculator မှာ ဂဏန်းကို နှစ်ခါပြန်စစ်ပါ။\n၃။ ပြီးရင် Excel ထဲမှာ စာရင်းသွင်းပါ။",
+            img: "https://via.placeholder.com/400x300?text=Accounting+Guide" // ပုံ Link ထည့်ရန်
+        },
+        { 
+            title: "Replyဖြေနည်း", 
+            icon: "fa-reply", 
+            text: "Customer ကို ပြန်ဖြေတဲ့အခါ -\n၁။ မင်္ဂလာပါလို့ အရင်နှုတ်ဆက်ပါ။\n၂။ စိတ်ရှည်လက်ရှည် ရှင်းပြပါ။\n၃။ အဆင်မပြေတာရှိရင် တောင်းပန်စကားပြောပါ။",
+            img: "" // ပုံမရှိရင် အလွတ်ထားခဲ့ပါ
+        },
+        { 
+            title: "အမ်းငွေ တွက်နည်း", 
+            icon: "fa-money-bill-wave", 
+            text: "အမ်းငွေတွက်ရာတွင် အမှားမပါစေရန် -\n၁။ ဝယ်ယူတဲ့ပမာဏကို အရင်ကြည့်ပါ။\n၂။ ပေးတဲ့ငွေကို သေချာရေတွက်ပါ။",
+            img: "https://via.placeholder.com/400x300?text=Money+Change+Guide"
+        },
+        { 
+            title: "ယွမ်ကြိုဝယ်တွက်နည်း", 
+            icon: "fa-yen-sign", 
+            text: "ယွမ်ဈေးနှုန်းတွက်ချက်ပုံမှာ - \n(ယွမ်ဈေး x အရေအတွက်) + ဝန်ဆောင်ခ ဖြစ်ပါတယ်။",
+            img: ""
+        }
+        // ... တခြားခေါင်းစဉ်တွေလည်း ဒီအတိုင်း ဆက်ထည့်သွားရုံပါပဲ
+    ];
+
+    const mainMenu = document.getElementById('main-menu');
+
+    // Menu ခလုတ်များ ထုတ်ပေးခြင်း
+    data.forEach(item => {
+        const card = document.createElement('div');
+        card.className = 'menu-card';
+        card.innerHTML = `<i class="fas ${item.icon}"></i> <span>${item.title}</span>`;
+        card.onclick = () => openPage(item);
+        mainMenu.appendChild(card);
+    });
+
+    function openPage(item) {
+        document.getElementById('detail-page').style.display = 'block';
+        document.getElementById('page-title').innerText = item.title;
+        document.getElementById('page-text').innerText = item.text; // စာသားများ ထည့်ခြင်း
+
+        const imgArea = document.getElementById('image-area');
+        // ပုံ Link ရှိမှ ပုံကိုပြမယ်
+        if(item.img) {
+            imgArea.innerHTML = `< img src="${item.img}" class="guide-image">`;
+        } else {
+            imgArea.innerHTML = ""; 
+        }
+    }
+
+    function closePage() {
+        document.getElementById('detail-page').style.display = 'none';
+    }
+</script>
+
+</body>
+</html>
